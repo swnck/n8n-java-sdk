@@ -1,0 +1,68 @@
+plugins {
+    id 'java-library'
+    id 'com.vanniktech.maven.publish' version '0.37.0'
+}
+
+group = 'dev.swnck'
+version = '0.1.0'
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    api 'com.fasterxml.jackson.core:jackson-databind:2.23.1'
+
+    testImplementation platform('org.junit:junit-bom:6.1.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    def envFile = file('.env')
+    if (envFile.exists()) {
+        envFile.eachLine { line ->
+            def m = line =~ /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/
+            if (m && !System.getenv(m[0][1])) environment m[0][1], m[0][2]
+        }
+    }
+}
+
+mavenPublishing {
+    publishToMavenCentral()
+    if (findProperty('signingInMemoryKey')) {
+        signAllPublications()
+    }
+
+    coordinates(group.toString(), 'n8n-java-sdk', version.toString())
+
+    pom {
+        name = 'n8n Java SDK'
+        description = 'Community Java SDK for n8n: build workflows in code, deploy them, and call them through webhooks synchronously or asynchronously.'
+        inceptionYear = '2026'
+        url = 'https://github.com/swnck/n8n-java-sdk'
+        licenses {
+            license {
+                name = 'The Apache License, Version 2.0'
+                url = 'https://www.apache.org/licenses/LICENSE-2.0.txt'
+                distribution = 'repo'
+            }
+        }
+        developers {
+            developer {
+                id = 'swnck'
+                name = 'Nick Schweizer'
+            }
+        }
+        scm {
+            url = 'https://github.com/swnck/n8n-java-sdk'
+            connection = 'scm:git:git://github.com/swnck/n8n-java-sdk.git'
+            developerConnection = 'scm:git:ssh://git@github.com/swnck/n8n-java-sdk.git'
+        }
+    }
+}

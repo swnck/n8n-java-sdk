@@ -1,3 +1,5 @@
+import java.util.regex.Matcher
+
 plugins {
     id 'java-library'
     id 'maven-publish'
@@ -9,6 +11,13 @@ version = '1.0.0'
 
 tasks.withType(JavaCompile).configureEach {
     options.release = 17
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+    withJavadocJar()
+    withSourcesJar()
 }
 
 repositories {
@@ -71,8 +80,11 @@ test {
     def envFile = file('.env')
     if (envFile.exists()) {
         envFile.eachLine { line ->
-            def m = line =~ /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/
-            if (m && !System.getenv(m[0][1 as String] as String)) environment m[0][1], m[0][2]
+            Matcher m = line =~ /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/
+            if (m.matches()) {
+                String key = m.group(1)
+                if (!System.getenv(key)) environment key, m.group(2)
+            }
         }
     }
 }

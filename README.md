@@ -1,5 +1,10 @@
 # n8n Java SDK
 
+[![CI](https://github.com/swnck/n8n-java-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/swnck/n8n-java-sdk/actions/workflows/ci.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/dev.swnck/n8n-java-sdk.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/dev.swnck/n8n-java-sdk)
+[![Java 11+](https://img.shields.io/badge/java-17%2B-blue.svg)](#requirements)
+[![License: MIT](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+
 A small, community-built Java SDK for [n8n](https://n8n.io). Build workflows in Java code, deploy them to your n8n instance, and trigger them over HTTP webhooks, either **synchronously** (wait for the result) or **asynchronously** (futures, callbacks, or "fire now, collect the result later").
 
 > **Unofficial.** This is a community project. It is not affiliated with, endorsed by, or maintained by n8n GmbH.
@@ -28,7 +33,7 @@ Gradle:
 
 ```groovy
 dependencies {
-    implementation 'dev.swnck:n8n-java-sdk:0.1.0'
+    implementation 'dev.swnck:n8n-java-sdk:1.0.0'
 }
 ```
 
@@ -38,7 +43,7 @@ Maven:
 <dependency>
     <groupId>dev.swnck</groupId>
     <artifactId>n8n-java-sdk</artifactId>
-    <version>0.1.0</version>
+    <version>1.0.0</version>
 </dependency>
 ```
 
@@ -244,3 +249,5 @@ This is a community project and contributions are welcome. Open an issue for bug
 ## License
 
 Licensed under the [Apache License, Version 2.0](LICENSE).
+
+Made with ❤️ in northwestern Germany.
